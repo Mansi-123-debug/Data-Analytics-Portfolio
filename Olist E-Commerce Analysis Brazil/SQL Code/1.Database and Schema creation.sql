@@ -1,0 +1,33 @@
+/* Database and Schema creation */
+
+USE master;
+GO
+
+IF EXISTS( SELECT 1 FROM sys.databases WHERE name = 'OlistDB')
+BEGIN
+    ALTER DATABASE OlistDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE
+    DROP DATABASE OlistDB;
+END
+GO
+
+CREATE DATABASE OlistDB;
+GO
+
+USE OlistDB;
+GO
+
+CREATE SCHEMA bronze;
+GO
+
+CREATE SCHEMA silver;
+GO
+
+CREATE SCHEMA gold;
+GO
+
+
+
+
+
+
+
